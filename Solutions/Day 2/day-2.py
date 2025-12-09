@@ -2,16 +2,17 @@
 
 with open("input.txt") as file:
     raw = file.read()
-    ranges = raw.split(",")
-    fullList = []
 
-    for numRange in ranges:
-        lower, upper = numRange.split("-")
-        for num in range(int(lower), int(upper) + 1):
-            numMidpoint = len(str(num)) // 2
-            if str(num)[:numMidpoint] == str(num)[numMidpoint:]:
-                fullList.append(num)
-    print(sum(fullList))
+ranges = raw.split(",")
+fullList = []
+
+for numRange in ranges:
+    lower, upper = numRange.split("-")
+    for num in range(int(lower), int(upper) + 1):
+        numMidpoint = len(str(num)) // 2
+        if str(num)[:numMidpoint] == str(num)[numMidpoint:]:
+            fullList.append(num)
+print(f"Part 1: {sum(fullList)}")
 
 # DAY 2 PART 2 CODE:
 
@@ -20,22 +21,22 @@ import textwrap
 
 with open("input.txt") as file:
     raw = file.read()
-    ranges = raw.split(",")
-    fullList = []
 
-    for numRange in ranges:
-        lower, upper = numRange.split("-")
-        for num in range(int(lower), int(upper) + 1):
-            for i in range(len(str(num))):
-                tempStr = str(num)[:i+1]
-                numMidpoint = len(tempStr) // 2
-                if tempStr[:numMidpoint] == tempStr[numMidpoint:]:
-                    evenlySplit = textwrap.wrap(str(num), len(tempStr[:numMidpoint]))
-                    if all(split == tempStr[:numMidpoint] for split in evenlySplit):
-                        if num not in fullList:
-                            fullList.append(num)
-                            print(f"Number {num} contains {tempStr[:numMidpoint]} more than once")
-    print(sum(fullList))
+ranges = raw.split(",")
+fullList = []
+
+for numRange in ranges:
+    lower, upper = numRange.split("-")
+    for num in range(int(lower), int(upper) + 1):
+        for i in range(len(str(num))):
+            tempStr = str(num)[:i+1]
+            numMidpoint = len(tempStr) // 2
+            if tempStr[:numMidpoint] == tempStr[numMidpoint:]:
+                evenlySplit = textwrap.wrap(str(num), len(tempStr[:numMidpoint]))
+                if all(split == tempStr[:numMidpoint] for split in evenlySplit):
+                    if num not in fullList:
+                        fullList.append(num)
+print(f"Part 2: {sum(fullList)}")
 
 # Here it is... NO COMPLAINTS!!!
 def split_text(string, length):
